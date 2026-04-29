@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  /* Monday.com inspired color palette */
+  --color-primary: #6161ff;
+  --color-primary-hover: #5050e6;
+  --color-primary-light: #e8e8ff;
+  --color-sidebar-bg: #292f4c;
+  --color-sidebar-hover: #363d5e;
+  --color-sidebar-active: #6161ff;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f6f7fb;
+  --color-border: #e6e9ef;
+  --color-text-primary: #323338;
+  --color-text-secondary: #676879;
+  --color-text-muted: #a1a1b5;
+
+  /* Status colors */
+  --color-status-new: #579bfc;
+  --color-status-contacted: #a25ddc;
+  --color-status-follow-up: #fdab3d;
+  --color-status-quotation: #e2445c;
+  --color-status-negotiation: #ff642e;
+  --color-status-converted: #00c875;
+  --color-status-lost: #df2f4a;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] font-sans antialiased;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c3c6d4; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #a1a1b5; }
+
+/* Status pill styles */
+.status-pill {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide uppercase;
+}
+.status-new { background: #e8f4ff; color: #579bfc; }
+.status-contacted { background: #f0e3ff; color: #a25ddc; }
+.status-follow_up { background: #fff3e0; color: #fdab3d; }
+.status-quotation_sent { background: #fce4ec; color: #e2445c; }
+.status-negotiation { background: #fff0e8; color: #ff642e; }
+.status-converted { background: #e0f8ed; color: #00c875; }
+.status-lost { background: #fde8ec; color: #df2f4a; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+
+.animate-fadeIn { animation: fadeIn 0.3s ease-out forwards; }
+.animate-slideInRight { animation: slideInRight 0.3s ease-out forwards; }
+.animate-scaleIn { animation: scaleIn 0.2s ease-out forwards; }
+
+/* Card hover effect */
+.card-hover {
+  @apply transition-all duration-200;
+}
+.card-hover:hover {
+  @apply shadow-lg;
+  transform: translateY(-2px);
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Kanban column */
+.kanban-column {
+  @apply rounded-xl p-3 min-h-[calc(100vh-14rem)];
+  background: linear-gradient(180deg, #f6f7fb 0%, #ffffff 100%);
+}
+
+/* Table styles */
+.table-row-hover:hover {
+  background: #f6f7fb;
+}
+
+/* Input focus */
+input:focus, select:focus, textarea:focus {
+  @apply outline-none ring-2 ring-[var(--color-primary)] border-[var(--color-primary)];
+}
